@@ -3,7 +3,7 @@ name: انتشار SDK پایتون در PyPI
 on:
   push:
     tags:
-      - "v*"
+      - "python-v*"
 
 permissions:
   contents: read
