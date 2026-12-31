@@ -1,0 +1,36 @@
+name: انتشار SDK جاوااسکریپت در npm
+
+on:
+  push:
+    tags:
+      - "javascript-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: ساخت و انتشار بسته npm
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/jalali-calendar-pnldev
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: sdks/javascript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: نصب و بررسی
+        run: |
+          npm install --ignore-scripts
+          npm run check
+          npm test
+      - name: انتشار امن با OIDC
+        run: npm publish
