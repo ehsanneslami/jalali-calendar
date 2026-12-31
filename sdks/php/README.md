@@ -1,8 +1,8 @@
 # SDK PHP PNLdev
 
-**مستندات رسمی API:** https://pnldev.com/fa/api-doc/calendar
-
 کتابخانه رسمی PHP برای اتصال به وب‌سرویس تقویم شمسی PNLdev.
+
+**مستندات رسمی API:** https://pnldev.com/fa/api-doc/calendar
 
 ## نصب
 
@@ -19,8 +19,8 @@ composer require ehsanneslami/jalali-calendar
 
 require __DIR__ . '/vendor/autoload.php';
 
-use PNLdev\JalaliCalendar\CalendarClient;
-use PNLdev\JalaliCalendar\APIError;
+use PNLdev\\JalaliCalendar\\CalendarClient;
+use PNLdev\\JalaliCalendar\\APIError;
 
 $client = new CalendarClient('YOUR_API_KEY');
 
@@ -66,5 +66,3 @@ try {
 composer install
 composer test
 ```
-
-
