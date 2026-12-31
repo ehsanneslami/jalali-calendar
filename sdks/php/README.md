@@ -19,8 +19,8 @@ composer require ehsanneslami/jalali-calendar
 
 require __DIR__ . '/vendor/autoload.php';
 
-use PNLdev\\JalaliCalendar\\CalendarClient;
-use PNLdev\\JalaliCalendar\\APIError;
+use PNLdev\JalaliCalendar\CalendarClient;
+use PNLdev\JalaliCalendar\APIError;
 
 $client = new CalendarClient('YOUR_API_KEY');
 
