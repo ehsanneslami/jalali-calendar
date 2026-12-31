@@ -2,9 +2,23 @@
 
 مستندات رسمی و فایل‌های موردنیاز برای استفاده از وب‌سرویس تقویم شمسی PNLdev.
 
+
+[![آزمون‌های Python](https://github.com/ehsanneslami/jalali-calendar/actions/workflows/tests-python.yml/badge.svg?branch=main)](https://github.com/ehsanneslami/jalali-calendar/actions/workflows/tests-python.yml)
+[![آزمون‌های JavaScript و PHP](https://github.com/ehsanneslami/jalali-calendar/actions/workflows/tests-javascript-php.yml/badge.svg?branch=main)](https://github.com/ehsanneslami/jalali-calendar/actions/workflows/tests-javascript-php.yml)
+
 - **نشانی API:** `GET https://pnldev.com/api/calendar`
 - **مستندات آنلاین:** https://pnldev.com/fa/api-doc/calendar
 - **مجموعه درخواست‌های Postman:** [دانلود و مشاهده فایل](postman/PNLdev-Jalali-Calendar.postman_collection.json)
+
+## دریافت SDKها
+
+نسخه‌های منتشرشده کتابخانه‌ها از مخازن رسمی زیر قابل دریافت هستند:
+
+| زبان | نام بسته | مخزن انتشار |
+|---|---|---|
+| Python | `jalali-calendar` | [PyPI](https://pypi.org/project/jalali-calendar/) |
+| JavaScript | `jalali-calendar-pnldev` | [npm](https://www.npmjs.com/package/jalali-calendar-pnldev) |
+| PHP | `ehsanneslami/jalali-calendar` | [Packagist](https://packagist.org/packages/ehsanneslami/jalali-calendar) |
 
 ## کتابخانه Python
 
