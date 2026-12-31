@@ -1,0 +1,49 @@
+name: آزمون SDKهای JavaScript و PHP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sdks/javascript/**"
+      - "sdks/php/**"
+      - ".github/workflows/tests-javascript-php.yml"
+  pull_request:
+    paths:
+      - "sdks/javascript/**"
+      - "sdks/php/**"
+      - ".github/workflows/tests-javascript-php.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    name: آزمون SDK جاوااسکریپت
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdks/javascript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --ignore-scripts
+      - run: npm run check
+      - run: npm test
+
+  php:
+    name: آزمون SDK پی‌اچ‌پی
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdks/php
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --prefer-dist --no-progress
+      - run: composer test
