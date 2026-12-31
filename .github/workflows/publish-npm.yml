@@ -27,6 +27,10 @@ jobs:
         with:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
+      - name: به‌روزرسانی npm برای انتشار مرحله‌ای
+        run: |
+          npm install --global npm@latest
+          npm --version
       - name: نصب و بررسی
         run: |
           npm install --ignore-scripts
