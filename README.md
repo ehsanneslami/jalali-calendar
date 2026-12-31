@@ -6,6 +6,64 @@
 - **مستندات آنلاین:** https://pnldev.com/fa/api-doc/calendar
 - **مجموعه درخواست‌های Postman:** [دانلود و مشاهده فایل](postman/PNLdev-Jalali-Calendar.postman_collection.json)
 
+## کتابخانه Python
+
+برای استفاده از API در پروژه‌های پایتون، می‌توانید SDK رسمی را با pip نصب کنید:
+
+```bash
+pip install jalali-calendar
+```
+
+### نمونه استفاده
+
+ابتدا یک API Key از پنل کاربری PNLdev دریافت کنید و آن را به کلاینت بدهید:
+
+```python
+from jalali_calendar import CalendarClient
+
+client = CalendarClient(api_key="YOUR_API_KEY")
+
+# تقویم کامل سال
+year_data = client.get_year(1405)
+
+# تقویم یک ماه
+month_data = client.get_month(1405, 1)
+
+# اطلاعات یک روز
+day_data = client.get_day(1405, 1, 1)
+
+# تعطیلات یک ماه
+holidays = client.get_holidays(1405, 1)
+
+print(day_data)
+```
+
+### متدهای SDK
+
+| متد | کاربرد |
+|---|---|
+| `get_year(year)` | دریافت تقویم کامل سال |
+| `get_month(year, month)` | دریافت تقویم ماه |
+| `get_day(year, month, day)` | دریافت اطلاعات یک روز |
+| `get_holidays(year, month=None)` | دریافت تعطیلات سال یا ماه |
+| `calendar(year, month=None, day=None, holiday=False)` | دسترسی مستقیم به همه پارامترهای API |
+
+خروجی متدها، پاسخ کامل JSON وب‌سرویس به شکل `dict` پایتون است. برای مدیریت خطاهای HTTP یا خطاهای اعلام‌شده از سوی API می‌توانید از استثنای `APIError` استفاده کنید:
+
+```python
+from jalali_calendar import CalendarClient, APIError
+
+client = CalendarClient(api_key="YOUR_API_KEY")
+
+try:
+    result = client.get_year(1405)
+except APIError as error:
+    print("خطا:", error)
+    print("کد HTTP:", error.status_code)
+```
+
+پارامتر `timeout` نیز هنگام ساخت کلاینت قابل تنظیم است و مقدار پیش‌فرض آن ۳۰ ثانیه است.
+
 ## احراز هویت
 
 برای استفاده از API، داشتن کلید اختصاصی (API Key) الزامی است.
