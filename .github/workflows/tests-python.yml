@@ -31,3 +31,9 @@ jobs:
           python -m pip install -e . pytest
       - name: اجرای تست‌ها
         run: python -m pytest
+      - name: نصب ابزارهای ساخت و بررسی
+        run: python -m pip install --upgrade build twine
+      - name: ساخت بسته
+        run: python -m build
+      - name: بررسی فایل‌های انتشار
+        run: python -m twine check dist/*
