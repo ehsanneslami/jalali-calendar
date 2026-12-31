@@ -1,8 +1,8 @@
 # SDK جاوااسکریپت PNLdev
 
-**مستندات رسمی API:** https://pnldev.com/fa/api-doc/calendar
-
 کتابخانه رسمی JavaScript برای اتصال به وب‌سرویس تقویم شمسی PNLdev.
+
+**مستندات رسمی API:** https://pnldev.com/fa/api-doc/calendar
 
 ## نصب
 
@@ -68,5 +68,3 @@ try {
 npm test
 npm run check
 ```
-
-
