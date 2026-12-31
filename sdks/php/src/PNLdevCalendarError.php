@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-namespace PNLdev\\JalaliCalendar;
+namespace PNLdev\JalaliCalendar;
 
-class PNLdevCalendarError extends \\RuntimeException
+class PNLdevCalendarError extends \RuntimeException
 {
 }
