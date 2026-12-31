@@ -1,78 +1,81 @@
-# PNLdev Jalali Calendar API
+# وب‌سرویس تقویم شمسی PNLdev
 
-Official documentation and client resources for the PNLdev Jalali Calendar API.
+مستندات رسمی و فایل‌های موردنیاز برای استفاده از وب‌سرویس تقویم شمسی PNLdev.
 
-**API endpoint:** `GET https://pnldev.com/api/calendar`  
-**Online documentation:** https://pnldev.com/fa/api-doc/calendar  
-**Postman Collection:** [PNLdev Jalali Calendar Collection](postman/PNLdev-Jalali-Calendar.postman_collection.json)
+- **نشانی API:** `GET https://pnldev.com/api/calendar`
+- **مستندات آنلاین:** https://pnldev.com/fa/api-doc/calendar
+- **مجموعه درخواست‌های Postman:** [دانلود و مشاهده فایل](postman/PNLdev-Jalali-Calendar.postman_collection.json)
 
-## Authentication
+## احراز هویت
 
-An API key is required.
+برای استفاده از API، داشتن کلید اختصاصی (API Key) الزامی است.
 
-1. Register or sign in at https://pnldev.com/fa/auth/login-register
-2. Create an API key from your PNLdev user dashboard.
-3. Send the key as a Bearer token:
+۱. در سایت PNLdev ثبت‌نام کنید یا وارد حساب کاربری خود شوید:
+   https://pnldev.com/fa/auth/login-register
+
+۲. از پنل کاربری خود یک API Key بسازید.
+
+۳. کلید را در هدر درخواست به‌صورت Bearer Token ارسال کنید:
 
 ```http
 Authorization: Bearer YOUR_API_KEY
 Accept: application/json
 ```
 
-Do not commit a real API key to source control. The Postman collection uses an empty `api_key` variable as a placeholder.
+**نکته امنیتی:** کلید واقعی خود را در مخزن عمومی GitHub یا در اختیار دیگران قرار ندهید. در مجموعه Postman، مقدار متغیر `api_key` خالی است و باید آن را با کلید شخصی خودتان تنظیم کنید.
 
-Requests without a valid API key receive HTTP `401 Unauthorized`.
+در صورت ارسال‌نشدن کلید یا نامعتبر بودن آن، پاسخ HTTP با کد `401 Unauthorized` برگردانده می‌شود.
 
-## Request parameters
+## پارامترهای درخواست
 
-All requests use the `GET` method and the same endpoint.
+تمام درخواست‌ها با متد `GET` و از طریق نشانی اصلی API ارسال می‌شوند.
 
-| Parameter | Required | Description |
-|---|---:|---|
-| `year` | Yes | Jalali year, from 1 to 3000. |
-| `month` | No | Jalali month, from 1 to 12. Omit for the full year. |
-| `day` | No | Day of the month, from 1 to 31; used with `month`. |
-| `holiday` | No | Set to the exact value `true` to filter for holidays. Otherwise all days in the requested range are returned. |
+| پارامتر | الزامی | توضیحات |
+|---|---|---|
+| `year` | بله | سال شمسی؛ عددی بین ۱ تا ۳۰۰۰ |
+| `month` | خیر | ماه شمسی؛ عددی بین ۱ تا ۱۲. در صورت ارسال‌نشدن، اطلاعات کل سال برگردانده می‌شود. |
+| `day` | خیر | روز ماه؛ عددی بین ۱ تا ۳۱ و فقط همراه با پارامتر `month` |
+| `holiday` | خیر | با مقدار دقیق `true`، فقط روزهای تعطیل برگردانده می‌شوند؛ در غیر این صورت همه روزهای بازه نمایش داده می‌شوند. |
 
-The response includes corresponding Jalali, Hijri, and Gregorian date information, holiday status, and events.
+خروجی API شامل اطلاعات تاریخ شمسی، قمری و میلادی، وضعیت تعطیلی و مناسبت‌های هر روز است.
 
-## Examples
+## نمونه درخواست‌ها
 
-Full year:
+**دریافت تقویم کامل یک سال:**
 
 ```http
 GET https://pnldev.com/api/calendar?year=1405
 ```
 
-A month:
+**دریافت تقویم یک ماه:**
 
 ```http
 GET https://pnldev.com/api/calendar?year=1405&month=1
 ```
 
-A day:
+**دریافت اطلاعات یک روز:**
 
 ```http
 GET https://pnldev.com/api/calendar?year=1405&month=1&day=1
 ```
 
-Holidays in a month:
+**دریافت تعطیلات یک ماه:**
 
 ```http
 GET https://pnldev.com/api/calendar?year=1405&month=1&holiday=true
 ```
 
-## Postman
+## استفاده از Postman
 
-Import the collection JSON from the `postman/` directory into Postman. Set the collection variables:
+فایل موجود در پوشه `postman/` را در نرم‌افزار Postman وارد کنید. سپس متغیرهای مجموعه را تنظیم کنید:
 
-- `base_url`: `https://pnldev.com`
-- `api_key`: your personal API key
+- `base_url`: مقدار `https://pnldev.com`
+- `api_key`: کلید اختصاصی API که از پنل کاربری دریافت کرده‌اید.
 
-The collection follows the official Postman Collection v2.1.0 schema and includes example requests and saved responses.
+این فایل بر اساس استاندارد **Postman Collection v2.1.0** تهیه شده و شامل درخواست‌های نمونه و پاسخ‌های ذخیره‌شده است.
 
-## Support
+## ارتباط و پشتیبانی
 
-- Website documentation: https://pnldev.com/fa/api-doc/calendar
-- Email: ehsann.seo@gmail.com
-- Telegram: https://t.me/EhsanEslamiAm
+- **مستندات:** https://pnldev.com/fa/api-doc/calendar
+- **ایمیل:** ehsann.seo@gmail.com
+- **تلگرام:** https://t.me/EhsanEslamiAm
