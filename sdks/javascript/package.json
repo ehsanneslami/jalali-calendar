@@ -1,0 +1,28 @@
+{
+  "name": "jalali-calendar-pnldev",
+  "version": "0.1.0",
+  "description": "Official JavaScript client for the PNLdev Jalali Calendar API",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js"
+  },
+  "engines": { "node": ">=18" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ehsanneslami/jalali-calendar.git",
+    "directory": "sdks/javascript"
+  },
+  "keywords": ["jalali", "persian-calendar", "pnldev", "calendar", "api"],
+  "license": "MIT"
+}
