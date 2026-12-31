@@ -78,7 +78,7 @@ except APIError as error:
 
 پارامتر `timeout` نیز هنگام ساخت کلاینت قابل تنظیم است و مقدار پیش‌فرض آن ۳۰ ثانیه است.
 
-## SDK جاوااسکریپت
+## کتابخانه JavaScript
 
 برای نصب در پروژه‌های Node.js:
 
@@ -98,7 +98,7 @@ const day = await client.getDay(1405, 1, 1);
 
 راهنمای کامل: [SDK جاوااسکریپت](sdks/javascript/README.md)
 
-## SDK PHP
+## کتابخانه PHP
 
 برای نصب با Composer:
 
