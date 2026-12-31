@@ -2,13 +2,12 @@
 
 declare(strict_types=1);
 
-namespace PNLdev\\JalaliCalendar;
+namespace PNLdev\JalaliCalendar;
 
-use GuzzleHttp\\Client;
-use GuzzleHttp\\ClientInterface;
-use GuzzleHttp\\Exception\\GuzzleException;
-use GuzzleHttp\\Psr7\\Query;
-use Psr\\Http\\Message\\ResponseInterface;
+use GuzzleHttp\Client;
+use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Exception\GuzzleException;
+use Psr\Http\Message\ResponseInterface;
 
 class CalendarClient
 {
@@ -24,10 +23,10 @@ class CalendarClient
         ?ClientInterface $http = null
     ) {
         if (trim($apiKey) === '') {
-            throw new \\InvalidArgumentException('وارد کردن apiKey الزامی است.');
+            throw new \InvalidArgumentException('وارد کردن apiKey الزامی است.');
         }
         if ($timeout < 1) {
-            throw new \\InvalidArgumentException('timeout باید عددی بزرگ‌تر از صفر باشد.');
+            throw new \InvalidArgumentException('timeout باید عددی بزرگ‌تر از صفر باشد.');
         }
 
         $this->baseUrl = rtrim($baseUrl, '/') . '/';
@@ -47,16 +46,16 @@ class CalendarClient
     public function calendar(int $year, ?int $month = null, ?int $day = null, bool $holiday = false): array
     {
         if ($year < 1 || $year > 3000) {
-            throw new \\InvalidArgumentException('year باید عددی بین ۱ تا ۳۰۰۰ باشد.');
+            throw new \InvalidArgumentException('year باید عددی بین ۱ تا ۳۰۰۰ باشد.');
         }
         if ($month !== null && ($month < 1 || $month > 12)) {
-            throw new \\InvalidArgumentException('month باید عددی بین ۱ تا ۱۲ باشد.');
+            throw new \InvalidArgumentException('month باید عددی بین ۱ تا ۱۲ باشد.');
         }
         if ($day !== null && ($day < 1 || $day > 31)) {
-            throw new \\InvalidArgumentException('day باید عددی بین ۱ تا ۳۱ باشد.');
+            throw new \InvalidArgumentException('day باید عددی بین ۱ تا ۳۱ باشد.');
         }
         if ($day !== null && $month === null) {
-            throw new \\InvalidArgumentException('برای ارسال day باید month نیز مشخص شود.');
+            throw new \InvalidArgumentException('برای ارسال day باید month نیز مشخص شود.');
         }
 
         $query = ['year' => $year];
