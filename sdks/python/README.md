@@ -2,6 +2,8 @@
 
 کتابخانه رسمی پایتون برای اتصال به وب‌سرویس تقویم شمسی PNLdev.
 
+**مستندات رسمی API:** https://pnldev.com/fa/api-doc/calendar
+
 ## نصب
 
 ```bash
@@ -76,5 +78,3 @@ except APIError as error:
 python -m pip install -e . pytest
 python -m pytest
 ```
-
-مستندات API: https://pnldev.com/fa/api-doc/calendar
