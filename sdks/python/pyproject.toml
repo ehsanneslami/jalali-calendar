@@ -22,8 +22,11 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 
+[tool.setuptools]
+package-dir = {"" = "src"}
+
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src"]
 include = ["jalali_calendar*"]
 
 [tool.pytest.ini_options]
