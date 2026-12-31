@@ -24,7 +24,7 @@ final class CalendarClientTest extends TestCase
 
         $client = new CalendarClient('secret-key', 'https://pnldev.com', 30, $http);
         $this->assertSame(['status' => true, 'result' => []], $client->getYear(1405));
-        $this->assertSame('1405', $history[0]['request']->getUri()->getQuery());
+        $this->assertSame('year=1405', $history[0]['request']->getUri()->getQuery());
         $this->assertSame('Bearer secret-key', $history[0]['request']->getHeaderLine('Authorization'));
     }
 
