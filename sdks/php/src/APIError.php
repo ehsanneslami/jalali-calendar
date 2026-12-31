@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace PNLdev\\JalaliCalendar;
+namespace PNLdev\JalaliCalendar;
 
 class APIError extends PNLdevCalendarError
 {
@@ -11,7 +11,7 @@ class APIError extends PNLdevCalendarError
         string $message,
         public readonly ?int $statusCode = null,
         public readonly ?array $payload = null,
-        ?\\Throwable $previous = null
+        ?\Throwable $previous = null
     ) {
         parent::__construct($message, 0, $previous);
     }
