@@ -64,6 +64,48 @@ except APIError as error:
 
 پارامتر `timeout` نیز هنگام ساخت کلاینت قابل تنظیم است و مقدار پیش‌فرض آن ۳۰ ثانیه است.
 
+## SDK جاوااسکریپت
+
+برای نصب در پروژه‌های Node.js:
+
+```bash
+npm install jalali-calendar-pnldev
+```
+
+نمونه استفاده:
+
+```javascript
+import { CalendarClient } from "jalali-calendar-pnldev";
+
+const client = new CalendarClient({ apiKey: "YOUR_API_KEY" });
+const year = await client.getYear(1405);
+const day = await client.getDay(1405, 1, 1);
+```
+
+راهنمای کامل: [SDK جاوااسکریپت](sdks/javascript/README.md)
+
+## SDK PHP
+
+برای نصب با Composer:
+
+```bash
+composer require ehsanneslami/jalali-calendar
+```
+
+نمونه استفاده:
+
+```php
+use PNLdev\JalaliCalendar\CalendarClient;
+
+$client = new CalendarClient('YOUR_API_KEY');
+$year = $client->getYear(1405);
+$day = $client->getDay(1405, 1, 1);
+```
+
+راهنمای کامل: [SDK PHP](sdks/php/README.md)
+
+> بسته PHP از ریشه مخزن Composer منتشر می‌شود؛ به همین دلیل Composer کد SDK را از همین مخزن دریافت می‌کند.
+
 ## احراز هویت
 
 برای استفاده از API، داشتن کلید اختصاصی (API Key) الزامی است.
