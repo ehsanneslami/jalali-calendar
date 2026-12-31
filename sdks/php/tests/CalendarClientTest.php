@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace PNLdev\\JalaliCalendar\\Tests;
+namespace PNLdev\JalaliCalendar\Tests;
 
-use GuzzleHttp\\Client;
-use GuzzleHttp\\Handler\\MockHandler;
-use GuzzleHttp\\HandlerStack;
-use GuzzleHttp\\Psr7\\Response;
-use PHPUnit\\Framework\\TestCase;
-use PNLdev\\JalaliCalendar\\APIError;
-use PNLdev\\JalaliCalendar\\CalendarClient;
+use GuzzleHttp\Client;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\TestCase;
+use PNLdev\JalaliCalendar\APIError;
+use PNLdev\JalaliCalendar\CalendarClient;
 
 final class CalendarClientTest extends TestCase
 {
@@ -19,7 +19,7 @@ final class CalendarClientTest extends TestCase
         $mock = new MockHandler([new Response(200, [], '{"status":true,"result":[]}')]);
         $history = [];
         $stack = HandlerStack::create($mock);
-        $stack->push(\\GuzzleHttp\\Middleware::history($history));
+        $stack->push(\GuzzleHttp\Middleware::history($history));
         $http = new Client(['handler' => $stack]);
 
         $client = new CalendarClient('secret-key', 'https://pnldev.com', 30, $http);
@@ -32,7 +32,7 @@ final class CalendarClientTest extends TestCase
         $mock = new MockHandler([new Response(200, [], '{"data":[]}')]);
         $history = [];
         $stack = HandlerStack::create($mock);
-        $stack->push(\\GuzzleHttp\\Middleware::history($history));
+        $stack->push(\GuzzleHttp\Middleware::history($history));
         $client = new CalendarClient('secret-key', 'https://pnldev.com', 30, new Client(['handler' => $stack]));
 
         $client->calendar(1405, 1, 1, true);
@@ -43,7 +43,7 @@ final class CalendarClientTest extends TestCase
     public function testRejectsInvalidYear(): void
     {
         $client = new CalendarClient('secret-key');
-        $this->expectException(\\InvalidArgumentException::class);
+        $this->expectException(\InvalidArgumentException::class);
         $client->getYear(0);
     }
 
