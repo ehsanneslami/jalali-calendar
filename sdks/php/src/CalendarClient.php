@@ -15,6 +15,7 @@ class CalendarClient
     private ClientInterface $http;
     private string $baseUrl;
     private int $timeout;
+    private string $apiKey;
 
     public function __construct(
         string $apiKey,
@@ -30,6 +31,7 @@ class CalendarClient
         }
 
         $this->baseUrl = rtrim($baseUrl, '/') . '/';
+        $this->apiKey = $apiKey;
         $this->timeout = $timeout;
         $this->http = $http ?? new Client([
             'timeout' => $timeout,
@@ -75,7 +77,7 @@ class CalendarClient
                 'http_errors' => false,
                 'headers' => [
                     'Accept' => 'application/json',
-                    // کلید در سازنده نگهداری می‌شود؛ کلاینت تزریقی باید هدر Authorization را تنظیم کند.
+                    'Authorization' => 'Bearer ' . $this->apiKey,
                 ],
             ]);
         } catch (GuzzleException $exception) {
